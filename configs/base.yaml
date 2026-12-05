@@ -40,3 +40,8 @@ data:
     "2.01": m_and_a
     "7.01": other
     "8.01": other
+
+app:
+  # limits for text pasted into the app; a press release is a few hundred words
+  min_words: 20
+  max_chars: 20000
