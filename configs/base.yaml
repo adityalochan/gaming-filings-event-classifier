@@ -1,0 +1,42 @@
+seed: 42
+seeds: [0,1,2]
+
+paths:
+  raw_dir: data/raw              # cached SEC downloads (git-ignored)
+  processed_csv: data/processed/filings.csv
+  fingerprint: reports/data_fingerprint.json
+  registry_dir: registry
+  reports_dir: reports
+
+
+data:
+  # SEC company IDs (CIK). Verified on 2026-12-03 to have 8-K filings on EDGAR.
+  companies:
+    "Light & Wonder": 750004
+    "Churchill Downs": 20212
+    "Inspired Entertainment": 1615063
+    "Everi": 1318568
+    "PlayAGS": 1593548
+    "DraftKings": 1883685
+    "Lottery.com (SEGG)": 1673481
+    "Rush Street Interactive": 1793659
+    "Bally's": 1747079
+    "GAN": 1799332
+    "PENN Entertainment": 921738
+    "Accel Entertainment": 1698991
+
+
+  form_type: "8-K"               # amendments (8-K/A) are excluded
+  requests_per_second: 5         # SEC limit is 10; stay well below it
+  max_chars: 4000                # keep the headline and lead; the event is stated early
+  min_chars: 200                 # drop near-empty exhibits
+
+  # 8-K Item code -> our label. The first listed Item that appears here decides the label.
+  # Items not listed (e.g. 5.07 vote results, 9.01 exhibits) are ignored.
+  label_map:
+    "2.02": earnings
+    "1.01": partnership_contract
+    "5.02": leadership
+    "2.01": m_and_a
+    "7.01": other
+    "8.01": other
