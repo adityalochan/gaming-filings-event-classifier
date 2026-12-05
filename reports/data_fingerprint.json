@@ -1,0 +1,30 @@
+{
+  "file": "data/processed/filings.csv",
+  "sha256": "607a4dc7de582c22af9b9c2d3efb170eb929e761a8d17d847b2b2bc293d5236f",
+  "rows": 893,
+  "labels": {
+    "earnings": 383,
+    "other": 287,
+    "partnership_contract": 123,
+    "leadership": 83,
+    "m_and_a": 17
+  },
+  "companies": {
+    "Light & Wonder": 145,
+    "Churchill Downs": 133,
+    "PENN Entertainment": 105,
+    "Bally's": 86,
+    "Inspired Entertainment": 85,
+    "Everi": 81,
+    "Accel Entertainment": 60,
+    "PlayAGS": 58,
+    "Rush Street Interactive": 40,
+    "Lottery.com (SEGG)": 37,
+    "GAN": 37,
+    "DraftKings": 26
+  },
+  "date_range": [
+    "2014-04-24",
+    "2026-11-17"
+  ]
+}
