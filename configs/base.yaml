@@ -7,6 +7,63 @@ paths:
   fingerprint: reports/data_fingerprint.json
   registry_dir: registry
   reports_dir: reports
+  split_csv: reports/split.csv        # which accession went to train / val / test
+  results_csv: reports/results.csv    # every model next to the baselines (validation)
+  final_json: reports/final.json      # one-time test score of the chosen model
+
+# Fixed label order: predict_proba columns and every report table follow it.
+labels: [earnings, partnership_contract, leadership, m_and_a, other]
+
+split:
+  # Time-ordered: oldest rows -> train, next block -> validation, newest -> test.
+  # The cuts are dates, so one filing date never ends up in two parts.
+  validation: 0.2
+  test: 0.2
+
+spread:
+  # The models are deterministic, so other seeds give the same score. The spread
+  # is measured on rolling time folds inside train + validation instead:
+  # fold k trains on blocks 0..k and is scored on block k+1.
+  n_folds: 3
+
+evaluation:
+  # A second macro-F1 without these labels (m_and_a: 17 rows, 3 in validation).
+  secondary_exclude: [m_and_a]
+
+models:
+  majority: {}
+  keyword:
+    head_chars: 300                   # only the headline and lead
+  tfidf_lr:
+    ngram_range: [1, 2]
+    min_df: 2
+    sublinear_tf: true
+    C: 1.0
+    class_weight: balanced
+    max_iter: 2000
+  minilm_lr:
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+    C: 1.0
+    class_weight: balanced
+    max_iter: 2000
+    batch_size: 32
+  zero_shot:
+    model_name: MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33
+    template: "This press release is about {}."
+    head_chars: 1000
+    batch_size: 16
+    descriptions:                     # label -> hypothesis the NLI model checks
+      earnings: quarterly or annual financial results
+      partnership_contract: a new contract, agreement or partnership
+      leadership: an executive or board appointment or departure
+      m_and_a: a merger or acquisition of a company
+      other: an investor presentation, conference or other corporate announcement
+
+selection:
+  # The model saved to registry/ and scored once on test (python -m filings.train --final).
+  # TF-IDF and MiniLM are effectively tied on validation and across the folds;
+  # TF-IDF is simpler, faster and needs no torch on the Space.
+  final_model: tfidf_lr
 
 
 data:
