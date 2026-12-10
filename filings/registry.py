@@ -4,6 +4,7 @@ Each version folder holds:
     model.joblib    the trained model (a pickle: only load versions we saved)
     metadata.json   what train.py passed in, plus the version, the time, the
                     Git commit, library versions and the SHA-256 of model.joblib
+    MODEL_CARD.md   written by filings/card.py from metadata.json
 
 A save always makes a new folder and never overwrites one. A load refuses a
 model file whose hash does not match its metadata.
@@ -114,6 +115,10 @@ def save_version(model, metadata: dict, root: Path | str | None = None) -> Path:
         "model_sha256": sha256_file(model_path),
     }
     (folder / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    from filings.card import write_card  # card imports registry, so import here
+
+    write_card(folder.name, root)
     return folder
 
 

@@ -73,3 +73,15 @@ def test_empty_registry_says_so(tmp_path):
 def test_metadata_is_valid_json(tmp_path):
     folder = save_version(fitted("earnings"), {"model": "majority"}, tmp_path)
     json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+
+
+def test_a_save_writes_the_model_card(tmp_path):
+    meta = {
+        "model": "majority",
+        "labels": LABELS,
+        "data_sha256": "abc",
+        "validation": {"val_macro_f1": 0.1, "val_macro_f1_secondary": 0.1}
+        | {f"val_f1_{label}": 0.1 for label in LABELS},
+    }
+    folder = save_version(fitted("earnings"), meta, tmp_path)
+    assert (folder / "MODEL_CARD.md").read_text().startswith("# Model card")
