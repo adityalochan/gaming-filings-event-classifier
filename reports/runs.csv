@@ -1,0 +1,2 @@
+run_id,time,git_commit,model,data_sha256,settings,metrics
+run-0001,2026-12-10T00:05:51+00:00,6183d41,,db4639fb5817d6c83aa7d3495639d60d9cfc5d9681ee506515eda068ca5269a5,"{""C"": 1.0, ""class_weight"": ""balanced"", ""max_iter"": 2000, ""min_df"": 2, ""ngram_range"": [1, 2], ""sublinear_tf"": true}","{""val_f1_earnings"": 0.9898, ""val_f1_leadership"": 0.8235, ""val_f1_m_and_a"": 0.0, ""val_f1_other"": 0.7912, ""val_f1_partnership_contract"": 0.5806, ""val_macro_f1"": 0.637, ""val_macro_f1_secondary"": 0.7963}"
