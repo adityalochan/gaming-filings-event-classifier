@@ -1,0 +1,7 @@
+# Packages the Space needs to serve the saved TF-IDF model (Gradio comes from
+# sdk_version in README.md). No torch: the chosen model does not use it.
+joblib==1.6.0
+numpy==2.5.3
+pandas==3.0.5
+pyyaml==6.0.4
+scikit-learn==1.9.1

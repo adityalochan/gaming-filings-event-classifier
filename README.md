@@ -1,3 +1,16 @@
+---
+title: Gaming 8-K Event Classifier
+emoji: 🎰
+colorFrom: indigo
+colorTo: green
+sdk: gradio
+sdk_version: 6.31.0
+python_version: "3.12"
+app_file: app.py
+pinned: false
+short_description: Suggests the event type of a gaming company 8-K release
+---
+
 # gaming-filings-event-classifier
 
 Feasibility prototype: classifies gaming-industry SEC 8-K press releases into earnings, partnership/contract, leadership, M&A and other, comparing a keyword rule, TF-IDF and a pretrained Hugging Face model, with a Gradio demo on Hugging Face Spaces.
