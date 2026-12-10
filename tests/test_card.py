@@ -78,3 +78,9 @@ def test_write_card_puts_it_in_the_version_folder(saved):
     path = write_card("v0001", root)
     assert path == root / "v0001" / "MODEL_CARD.md"
     assert path.read_text().startswith("# Model card")
+
+
+def test_card_for_a_version_without_scores(tmp_path):
+    model = MajorityBaseline(LABELS).fit(["a"], ["earnings"])
+    folder = save_version(model, {"model": "majority"}, tmp_path)
+    assert "No validation scores" in (folder / "MODEL_CARD.md").read_text()

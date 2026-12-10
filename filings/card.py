@@ -63,12 +63,15 @@ def matching_test_score(meta: dict, final_path: Path | None = None) -> dict | No
 
 
 def card_text(meta: dict, final: dict | None = None) -> str:
-    labels = meta["labels"]
+    labels = meta.get("labels", [])
     settings = ", ".join(f"{k}={v}" for k, v in (meta.get("settings") or {}).items())
     libs = ", ".join(f"{k} {v}" for k, v in meta["libraries"].items())
 
-    results = ["| Measure (validation rows) | Score |", "|---|---|"]
-    results += _f1_table(meta["validation"], labels, "val_")
+    if meta.get("validation"):
+        results = ["| Measure (validation rows) | Score |", "|---|---|"]
+        results += _f1_table(meta["validation"], labels, "val_")
+    else:
+        results = ["No validation scores were saved with this version."]
     if final:
         results += [
             "",
@@ -96,7 +99,7 @@ It is a feasibility prototype, not a production system.
 ## Model
 - Type: `{meta["model"]}`
 - Settings: {settings or "none"}
-- Trained on: {meta.get("trained_on", "unknown")}
+- Trained on: {meta.get("trained_on", "not recorded")}
 - Saved: {meta["created"]} (Git commit `{meta.get("git_commit")}`)
 - Model file SHA-256: `{meta["model_sha256"]}`
 - Libraries: {libs}
@@ -107,7 +110,7 @@ It is a feasibility prototype, not a production system.
 - Split: time-ordered (oldest rows train, then validation, newest test), so
   the model never learns from releases newer than the ones it is scored on.
 - Data fingerprint (SHA-256 of data/processed/filings.csv):
-  `{meta["data_sha256"]}`
+  `{meta.get("data_sha256", "not recorded")}`
 
 ## Results
 {results}
