@@ -1,0 +1,43 @@
+{
+  "version": "v0001",
+  "created": "2026-12-10T00:05:51+00:00",
+  "git_commit": "6183d41",
+  "libraries": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.15.0"
+  },
+  "model": "tfidf_lr",
+  "settings": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000
+  },
+  "labels": [
+    "earnings",
+    "partnership_contract",
+    "leadership",
+    "m_and_a",
+    "other"
+  ],
+  "trained_on": "train + validation",
+  "data_sha256": "db4639fb5817d6c83aa7d3495639d60d9cfc5d9681ee506515eda068ca5269a5",
+  "validation": {
+    "val_macro_f1": 0.6370358565262333,
+    "val_macro_f1_secondary": 0.7962948206577916,
+    "val_f1_earnings": 0.9897959183673469,
+    "val_f1_partnership_contract": 0.5806451612903226,
+    "val_f1_leadership": 0.8235294117647058,
+    "val_f1_m_and_a": 0.0,
+    "val_f1_other": 0.7912087912087912
+  },
+  "model_sha256": "4685669f0aa5520c2be25766392581d4c53a019b0762309cd2242729b83d8ef7"
+}
